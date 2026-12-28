@@ -9,7 +9,7 @@
 header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 22px;border-bottom:1px solid #ffffff12;background:#09111dcc;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f3d37b,#b47e37);display:grid;place-items:center;color:#182132;font-size:21px;font-weight:900;box-shadow:0 6px 22px #d6a64b35}.brand h1{font-size:18px;margin:0;letter-spacing:.08em}.brand small{color:var(--muted);display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.topright{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.pill{border:1px solid #ffffff20;background:#ffffff08;padding:6px 10px;border-radius:99px}
 main{max-width:1500px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}.mapcard,.sidecard{background:linear-gradient(180deg,#142238f2,#101b2cf2);border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 50px #0003;overflow:hidden}.maphead{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.maphead strong{font-size:14px}.maphead span{font-size:12px;color:var(--muted)}
-.mapwrap{position:relative;background:#142b45;overflow:hidden;min-height:350px}.mapwrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff06,transparent 35%,#06101b18)}svg{display:block;width:100%;height:auto;min-height:350px;touch-action:pan-y;cursor:grab}svg.dragging{cursor:grabbing}.country{stroke:#172b3b;stroke-width:.7;vector-effect:non-scaling-stroke;fill:var(--country-fill,#9cae9c);fill-opacity:.9;cursor:pointer;transition:fill .15s,filter .15s}.country:hover{fill:#e9cf87;filter:brightness(1.13)}.country.visited{fill:#4c9f87;stroke:#d2f6e8;stroke-width:1.15}.country.start{fill:#73aee9;stroke:#e0f0ff;stroke-width:1.7}.country.finish{fill:#c77a79;stroke:#ffe0dc;stroke-width:1.7}.country.current{fill:#e8bd5b;stroke:#fff0bd;stroke-width:1.8;filter:drop-shadow(0 0 5px #f4c968aa)}.route-line{fill:none;stroke:#f5d276;stroke-width:2.2;stroke-dasharray:5 4;opacity:.9;vector-effect:non-scaling-stroke;pointer-events:none}.ocean-grid{stroke:#b6d0e01b;stroke-width:1;fill:none;pointer-events:none}.maptip{position:absolute;left:12px;bottom:12px;background:#091421d9;border:1px solid #ffffff20;border-radius:9px;padding:7px 10px;color:#c4d2df;font-size:11px;pointer-events:none;backdrop-filter:blur(8px)}.zoomtools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:5px}.zoomtools button{width:32px;height:32px;padding:0;background:#0b1728d9;border:1px solid #ffffff24;color:white;border-radius:8px;font-size:18px}
+.mapwrap{position:relative;background:#142b45;overflow:hidden;min-height:350px}.mapwrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff06,transparent 35%,#06101b18)}svg{display:block;width:100%;height:auto;min-height:350px;touch-action:none;cursor:grab}svg.dragging{cursor:grabbing}.country{stroke:#172b3b;stroke-width:.7;vector-effect:non-scaling-stroke;fill:var(--country-fill,#9cae9c);fill-opacity:.9;cursor:pointer;transition:fill .15s,filter .15s}.country:hover{fill:#e9cf87;filter:brightness(1.13)}.country.visited{fill:#4c9f87;stroke:#d2f6e8;stroke-width:1.15}.country.start{fill:#73aee9;stroke:#e0f0ff;stroke-width:1.7}.country.finish{fill:#c77a79;stroke:#ffe0dc;stroke-width:1.7}.country.current{fill:#e8bd5b;stroke:#fff0bd;stroke-width:1.8;filter:drop-shadow(0 0 5px #f4c968aa)}.route-line{fill:none;stroke:#f5d276;stroke-width:2.2;stroke-dasharray:5 4;opacity:.9;vector-effect:non-scaling-stroke;pointer-events:none}.ocean-grid{stroke:#b6d0e01b;stroke-width:1;fill:none;pointer-events:none}.maptip{position:absolute;left:12px;bottom:12px;background:#091421d9;border:1px solid #ffffff20;border-radius:9px;padding:7px 10px;color:#c4d2df;font-size:11px;pointer-events:none;backdrop-filter:blur(8px)}.zoomtools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:5px}.zoomtools button{width:32px;height:32px;padding:0;background:#0b1728d9;border:1px solid #ffffff24;color:white;border-radius:8px;font-size:18px}
 .sidebar{display:flex;flex-direction:column;gap:12px}.sidecard{padding:16px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;font-weight:700}.routeends{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.endpoint{padding:10px;border:1px solid var(--line);background:#ffffff05;border-radius:11px;min-width:0}.endpoint .letter{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.12em}.endpoint strong{display:block;margin-top:5px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.endpoint.a{border-color:#75b9ff66}.endpoint.b{border-color:#ff8c8c66}.progressrow{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px;font-size:12px;color:var(--muted)}.track{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden}.track>i{display:block;height:100%;background:linear-gradient(90deg,#67b8e9,#e7c56b);width:0%;border-radius:20px;transition:width .25s}.currentbox{margin-top:13px;padding:11px 12px;border-radius:11px;background:#e7c56b12;border:1px solid #e7c56b40}.currentbox .eyebrow{color:#d8b96c}.currentbox strong{display:block;font-size:16px;margin-top:3px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);background:#ffffff09;color:var(--text);border-radius:10px;padding:10px 12px;font-weight:650;font-size:12px;cursor:pointer;transition:.15s}.btn:hover{background:#ffffff14;border-color:#58718d}.btn.primary{background:linear-gradient(135deg,#e8ca7b,#c89a4e);color:#182234;border:0}.btn.primary:hover{filter:brightness(1.08)}.btn:disabled{opacity:.35;cursor:not-allowed}.status{margin-top:12px;padding:10px 11px;border-radius:10px;background:#ffffff08;color:#b8c7d7;font-size:12px;min-height:42px;border:1px solid #ffffff10}.status.good{color:#9de8c9;border-color:#4bc69a55;background:#3bb88912}.status.bad{color:#ffaaaa;border-color:#ff777755;background:#ff777710}
 .visitedlist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:250px;overflow:auto;padding-right:3px}.visit{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;background:#ffffff06;font-size:12px}.visit .num{width:21px;height:21px;border-radius:7px;background:#ffffff12;display:grid;place-items:center;color:#a9bdd1;font-size:10px;font-weight:800;flex:none}.visit.currentvisit{background:#e7c56b18;border:1px solid #e7c56b44}.visit .tag{margin-left:auto;color:var(--muted);font-size:10px}.empty{color:var(--muted);font-size:12px;padding:9px 2px}.neighbors{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.neighbor{border:1px solid #ffffff1b;background:#ffffff08;color:#d9e6f4;border-radius:99px;padding:6px 9px;font-size:11px;cursor:pointer}.neighbor:hover{border-color:#e7c56b;color:#ffe4a0}.neighbor:disabled{opacity:.28;cursor:not-allowed}.rules{color:var(--muted);font-size:11px;line-height:1.55;margin-top:8px}.ice-toggle{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:11px 12px;border:1px solid #78b9e455;background:#75b9ff0c;border-radius:11px;cursor:pointer}.ice-toggle input{width:18px;height:18px;accent-color:#75b9ff;flex:none;margin:1px 0 0}.challenge-options{display:grid;gap:8px;margin-top:8px;padding:10px 12px;border:1px solid #e7c56b44;background:#e7c56b0b;border-radius:10px}.challenge-options label{display:flex;gap:8px;align-items:flex-start;color:#c9d6e5;font-size:11px;line-height:1.4}.challenge-options input{accent-color:#e7c56b;flex:none;margin:1px 0 0}.ice-toggle strong{display:block;font-size:12px;color:#dcecff}.ice-toggle small{display:block;color:var(--muted);font-size:10px;margin-top:2px;line-height:1.4}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17283d;border:1px solid #ffffff26;color:white;border-radius:12px;padding:11px 16px;box-shadow:0 12px 35px #0008;z-index:20;transition:.2s;font-size:13px;max-width:calc(100vw - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.winbanner{display:none;margin-top:12px;padding:12px;border-radius:11px;background:linear-gradient(110deg,#1d604d,#214c54);border:1px solid #66d8ac66;color:#d4ffeb;font-weight:750;text-align:center}.winbanner.show{display:block}
 footer{max-width:1500px;margin:0 auto;padding:0 18px 18px;color:#6f849b;font-size:10px;text-align:right}
@@ -256,11 +256,11 @@ function setIceBorder(enabled){
  setStatus(enabled?'Ледяная граница включена: Россия и США теперь соседи.':'Ледяная граница отключена: Россия и США больше не считаются соседями.','good');
 }
 let route=[],start=-1,finish=-1,errors=0,hints=0,zoom=1,view={x:0,y:0,w:1200,h:590},toastTimer;
-let extraChallengesEnabled=false,challengeCoastal=false,challengeNeighbors=false,challengeNoTop20=false,neighborTarget=-1,targetNeighbors=[],iceMission=false;
+let extraChallengesEnabled=false,challengeCoastal=false,challengeNeighbors=false,challengeNoTop20=false,neighborTarget=-1,targetNeighbors=[],iceMission=false,waypoint=-1;
 const LANDLOCKED=new Set(['AFG','ARM','AUT','AZE','BLR','BTN','BOL','BWA','BFA','BDI','CAF','TCD','CZE','ETH','HUN','KAZ','KGZ','LAO','LSO','LIE','LUX','MKD','MWI','MLI','MDA','MNG','NPL','NER','PRY','RWA','SMR','SRB','SVK','SSD','SWZ','CHE','TJK','TKM','UGA','UZB','VAT','ZMB','ZWE']);
 const TOP20=new Set(['RUS','CAN','CHN','USA','BRA','AUS','IND','ARG','KAZ','DZA','COD','SAU','MEX','IDN','SDN','LBY','IRN','MNG','PER','TCD']);
 function allowedCountry(i){const c=COUNTRIES[i];return !!c&&(!challengeCoastal||!LANDLOCKED.has(c.id))&&(!challengeNoTop20||!TOP20.has(c.id));}
-function objectiveComplete(){return challengeNeighbors?targetNeighbors.every(i=>route.includes(i)):route.includes(finish);}
+function objectiveComplete(){return challengeNeighbors?targetNeighbors.every(i=>route.includes(i)):route.includes(finish)&&(waypoint<0||route.includes(waypoint));}
 function routePath(a,b){const q=[a],prev=new Map([[a,-1]]);for(let k=0;k<q.length;k++){const u=q[k];if(u===b)break;for(const v of byId.get(u).neighbors){if(allowedCountry(v)&&!prev.has(v)){prev.set(v,u);q.push(v);}}}if(!prev.has(b))return null;const p=[];for(let u=b;u!==-1;u=prev.get(u))p.push(u);return p.reverse();}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -268,7 +268,7 @@ function center(i){const c=byId.get(i);return {x:(Number(c.cx)+180)/360*1200,y:(
 function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function shortestPath(a,b){return routePath(a,b)}
 function newGame(){
- iceMission=false;neighborTarget=-1;targetNeighbors=[];
+ iceMission=false;neighborTarget=-1;targetNeighbors=[];waypoint=-1;
  if(challengeNeighbors){
   const candidates=COUNTRIES.map((c,i)=>i).filter(i=>allowedCountry(i)&&byId.get(i).neighbors.filter(allowedCountry).length>=2&&byId.get(i).neighbors.filter(allowedCountry).length<=6);
   neighborTarget=candidates[Math.floor(Math.random()*candidates.length)]??countryIndex('FRA');
@@ -281,12 +281,14 @@ function newGame(){
   if(iceBorderEnabled&&!challengeCoastal&&!challengeNoTop20&&Math.random()<.25){pair=[russiaIndex,usaIndex];iceMission=true;}
   else pair=validPairs[Math.floor(Math.random()*validPairs.length)]||[nameToId.get('португалия'),nameToId.get('молдавия')];
   start=pair[0];finish=pair[1];route=[start];
+  const basePath=routePath(start,finish);
+  if(!iceMission&&basePath&&basePath.length>=4&&Math.random()<.42)waypoint=basePath[1+Math.floor(Math.random()*(basePath.length-2))];
  }
  errors=0;hints=0;
  $('startName').textContent=byId.get(start).name;
- $('endName').textContent=challengeNeighbors?'Соседи '+byId.get(neighborTarget).name:byId.get(finish).name;
+ $('endName').textContent=challengeNeighbors?'Соседи '+byId.get(neighborTarget).name:waypoint>=0?'Через '+byId.get(waypoint).name+' → '+byId.get(finish).name:byId.get(finish).name;
  $('status').className='status';
- $('status').textContent=challengeNeighbors?'Посети всех сухопутных соседей указанной страны. В саму целевую страну заходить нельзя.':iceMission?'Специальное задание: пересечь Берингов пролив из России в США.':'Начинай путь. Каждую страну можно посетить только один раз.';
+ $('status').textContent=challengeNeighbors?'Посети всех сухопутных соседей указанной страны. В саму целевую страну заходить нельзя.':iceMission?'Специальное задание: пересечь Берингов пролив из России в США.':waypoint>=0?'Маршрут с контрольной точкой: обязательно пройди через '+byId.get(waypoint).name+'. Каждую страну можно посетить только один раз.':'Обычный маршрут. Каждую страну можно посетить только один раз.';
  $('winbanner').textContent=iceMission?'🏆 БЕРИНГОВ ПРОЛИВ ПРЕОДОЛЁН!':'🏆 ЧЕЛЛЕНДЖ ВЫПОЛНЕН!';
  $('winbanner').classList.remove('show');update();
 }
@@ -328,6 +330,35 @@ function applyView(){svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} $
 function setZoom(z,px=600,py=295){const old=view.w;const nw=Math.max(60,Math.min(1200,1200/z));const nh=nw*590/1200;const rx=(px-view.x)/view.w,ry=(py-view.y)/view.h;view={x:Math.max(0,Math.min(1200-nw,view.x+rx*(old-nw))),y:Math.max(0,Math.min(590-nh,view.y+ry*(view.h-nh))),w:nw,h:nh};zoom=1200/nw;applyView();}
 $('zoomIn').onclick=()=>setZoom(Math.min(20,zoom*1.5));$('zoomOut').onclick=()=>setZoom(Math.max(1,zoom/1.5));function resetView(){view={x:0,y:0,w:1200,h:590};zoom=1;applyView()}$('zoomReset').onclick=resetView;$('resetView').onclick=resetView;
 svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.25:.8),(e.clientX-r.left)/r.width*view.w+view.x,(e.clientY-r.top)/r.height*view.h+view.y)},{passive:false});
-let drag=null;svg.addEventListener('pointerdown',e=>{if(e.target.closest('.country'))return;drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.classList.add('dragging');svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*view.w,dy=(e.clientY-drag.y)/r.height*view.h;view.x=Math.max(0,Math.min(1200-view.w,drag.vx-dx));view.y=Math.max(0,Math.min(590-view.h,drag.vy-dy));applyView()});function stopDrag(){drag=null;svg.classList.remove('dragging')}svg.addEventListener('pointerup',stopDrag);svg.addEventListener('pointercancel',stopDrag);
+let drag=null;const activePointers=new Map();let pinchBase=null;
+function clampView(){view.x=Math.max(0,Math.min(1200-view.w,view.x));view.y=Math.max(0,Math.min(590-view.h,view.y));}
+function pointerPoint(e){const r=svg.getBoundingClientRect();return {x:e.clientX,y:e.clientY,px:(e.clientX-r.left)/r.width,py:(e.clientY-r.top)/r.height};}
+svg.addEventListener('pointerdown',e=>{
+ activePointers.set(e.pointerId,pointerPoint(e));
+ try{svg.setPointerCapture(e.pointerId)}catch(_){}
+ if(activePointers.size>=2){
+  const pts=[...activePointers.values()],a=pts[0],b=pts[1],r=svg.getBoundingClientRect();
+  pinchBase={distance:Math.hypot(a.x-b.x,a.y-b.y),view:{...view},midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};
+  drag=null;svg.classList.remove('dragging');e.preventDefault();return;
+ }
+ if(e.target.closest('.country'))return;
+ drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.classList.add('dragging');
+});
+svg.addEventListener('pointermove',e=>{
+ if(!activePointers.has(e.pointerId))return;
+ activePointers.set(e.pointerId,pointerPoint(e));
+ if(activePointers.size>=2&&pinchBase){
+  const pts=[...activePointers.values()],a=pts[0],b=pts[1],dist=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),base=pinchBase.view,r=svg.getBoundingClientRect();
+  const nw=Math.max(60,Math.min(1200,base.w*pinchBase.distance/dist)),nh=nw*590/1200;
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,px=(mx-r.left)/r.width,py=(my-r.top)/r.height;
+  const anchorX=base.x+((pinchBase.midX-r.left)/r.width)*base.w,anchorY=base.y+((pinchBase.midY-r.top)/r.height)*base.h;
+  view={x:anchorX-px*nw,y:anchorY-py*nh,w:nw,h:nh};clampView();zoom=1200/nw;applyView();e.preventDefault();return;
+ }
+ if(!drag||activePointers.size!==1)return;
+ const r=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*view.w,dy=(e.clientY-drag.y)/r.height*view.h;
+ view.x=drag.vx-dx;view.y=drag.vy-dy;clampView();applyView();
+});
+function endPointer(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchBase=null;if(activePointers.size===0){drag=null;svg.classList.remove('dragging')}else if(activePointers.size===1){const p=[...activePointers.values()][0];drag={x:p.x,y:p.y,vx:view.x,vy:view.y};}}
+svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);
 newGame();
 </script></body></html>
