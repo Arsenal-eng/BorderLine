@@ -330,7 +330,7 @@ function applyView(){svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} $
 function setZoom(z,px=600,py=295){const old=view.w;const nw=Math.max(60,Math.min(1200,1200/z));const nh=nw*590/1200;const rx=(px-view.x)/view.w,ry=(py-view.y)/view.h;view={x:Math.max(0,Math.min(1200-nw,view.x+rx*(old-nw))),y:Math.max(0,Math.min(590-nh,view.y+ry*(view.h-nh))),w:nw,h:nh};zoom=1200/nw;applyView();}
 $('zoomIn').onclick=()=>setZoom(Math.min(20,zoom*1.5));$('zoomOut').onclick=()=>setZoom(Math.max(1,zoom/1.5));function resetView(){view={x:0,y:0,w:1200,h:590};zoom=1;applyView()}$('zoomReset').onclick=resetView;$('resetView').onclick=resetView;
 svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.25:.8),(e.clientX-r.left)/r.width*view.w+view.x,(e.clientY-r.top)/r.height*view.h+view.y)},{passive:false});
-let drag=null;const activePointers=new Map();let pinchBase=null;
+let drag=null;const activePointers=new Map();let pinchBase=null,pinchGesture=false;
 function clampView(){view.x=Math.max(0,Math.min(1200-view.w,view.x));view.y=Math.max(0,Math.min(590-view.h,view.y));}
 function pointerPoint(e){const r=svg.getBoundingClientRect();return {x:e.clientX,y:e.clientY,px:(e.clientX-r.left)/r.width,py:(e.clientY-r.top)/r.height};}
 svg.addEventListener('pointerdown',e=>{
@@ -339,7 +339,7 @@ svg.addEventListener('pointerdown',e=>{
  if(activePointers.size>=2){
   const pts=[...activePointers.values()],a=pts[0],b=pts[1],r=svg.getBoundingClientRect();
   pinchBase={distance:Math.hypot(a.x-b.x,a.y-b.y),view:{...view},midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};
-  drag=null;svg.classList.remove('dragging');e.preventDefault();return;
+  pinchGesture=true;drag=null;svg.classList.remove('dragging');e.preventDefault();return;
  }
  if(e.target.closest('.country'))return;
  drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.classList.add('dragging');
@@ -360,5 +360,6 @@ svg.addEventListener('pointermove',e=>{
 });
 function endPointer(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchBase=null;if(activePointers.size===0){drag=null;svg.classList.remove('dragging')}else if(activePointers.size===1){const p=[...activePointers.values()][0];drag={x:p.x,y:p.y,vx:view.x,vy:view.y};}}
 svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);
+svg.addEventListener('click',e=>{if(pinchGesture){e.preventDefault();e.stopImmediatePropagation();pinchGesture=false;}},true);
 newGame();
 </script></body></html>
