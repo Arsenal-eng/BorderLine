@@ -224,6 +224,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 18px 18px;color:#6f849b;font-siz
 <label><input type="checkbox" id="challengeCoastal"> Только через страны, граничащие с морем или океаном</label>
 <label><input type="checkbox" id="challengeNeighbors"> Не входить в целевую страну, а посетить всех её сухопутных соседей</label>
 <label><input type="checkbox" id="challengeNoTop20"> Без 20 крупнейших стран мира по площади</label>
+<label><input type="checkbox" id="challengeAvoidCountry"> Не посещать случайно выбранную страну</label>
 </div></div>
 <div class="sidecard visitedcard"><div class="eyebrow">Твой маршрут</div><div class="visitedlist" id="visitedList"></div></div>
 <div class="sidecard"><div class="eyebrow">Доступные переходы</div><div id="neighbors" class="neighbors"></div><div class="rules">Список показывает только страны, имеющие сухопутную границу с текущей. Серые варианты уже посещены.</div></div>
@@ -256,10 +257,10 @@ function setIceBorder(enabled){
  setStatus(enabled?'Ледяная граница включена: Россия и США теперь соседи.':'Ледяная граница отключена: Россия и США больше не считаются соседями.','good');
 }
 let route=[],start=-1,finish=-1,errors=0,hints=0,zoom=1,view={x:0,y:0,w:1200,h:590},toastTimer;
-let extraChallengesEnabled=false,challengeCoastal=false,challengeNeighbors=false,challengeNoTop20=false,neighborTarget=-1,targetNeighbors=[],iceMission=false,waypoint=-1;
+let extraChallengesEnabled=false,challengeCoastal=false,challengeNeighbors=false,challengeNoTop20=false,challengeAvoidCountry=false,neighborTarget=-1,targetNeighbors=[],iceMission=false,waypoint=-1,bannedCountry=-1,complexMission=false;
 const LANDLOCKED=new Set(['AFG','ARM','AUT','AZE','BLR','BTN','BOL','BWA','BFA','BDI','CAF','TCD','CZE','ETH','HUN','KAZ','KGZ','LAO','LSO','LIE','LUX','MKD','MWI','MLI','MDA','MNG','NPL','NER','PRY','RWA','SMR','SRB','SVK','SSD','SWZ','CHE','TJK','TKM','UGA','UZB','VAT','ZMB','ZWE']);
 const TOP20=new Set(['RUS','CAN','CHN','USA','BRA','AUS','IND','ARG','KAZ','DZA','COD','SAU','MEX','IDN','SDN','LBY','IRN','MNG','PER','TCD']);
-function allowedCountry(i){const c=COUNTRIES[i];return !!c&&(!challengeCoastal||!LANDLOCKED.has(c.id))&&(!challengeNoTop20||!TOP20.has(c.id));}
+function allowedCountry(i){const c=COUNTRIES[i];return !!c&&i!==bannedCountry&&(!challengeCoastal||!LANDLOCKED.has(c.id))&&(!challengeNoTop20||!TOP20.has(c.id));}
 function objectiveComplete(){return challengeNeighbors?targetNeighbors.every(i=>route.includes(i)):route.includes(finish)&&(waypoint<0||route.includes(waypoint));}
 function routePath(a,b){const q=[a],prev=new Map([[a,-1]]);for(let k=0;k<q.length;k++){const u=q[k];if(u===b)break;for(const v of byId.get(u).neighbors){if(allowedCountry(v)&&!prev.has(v)){prev.set(v,u);q.push(v);}}}if(!prev.has(b))return null;const p=[];for(let u=b;u!==-1;u=prev.get(u))p.push(u);return p.reverse();}
 const $=id=>document.getElementById(id);
@@ -268,7 +269,7 @@ function center(i){const c=byId.get(i);return {x:(Number(c.cx)+180)/360*1200,y:(
 function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function shortestPath(a,b){return routePath(a,b)}
 function newGame(){
- iceMission=false;neighborTarget=-1;targetNeighbors=[];waypoint=-1;
+ iceMission=false;neighborTarget=-1;targetNeighbors=[];waypoint=-1;bannedCountry=-1;complexMission=false;
  if(challengeNeighbors){
   const candidates=COUNTRIES.map((c,i)=>i).filter(i=>allowedCountry(i)&&byId.get(i).neighbors.filter(allowedCountry).length>=2&&byId.get(i).neighbors.filter(allowedCountry).length<=6);
   neighborTarget=candidates[Math.floor(Math.random()*candidates.length)]??countryIndex('FRA');
@@ -276,19 +277,28 @@ function newGame(){
   start=targetNeighbors[Math.floor(Math.random()*targetNeighbors.length)]??0;
   finish=neighborTarget;route=[start];
  }else{
-  const validPairs=HARD_PAIRS.filter(([a,b])=>allowedCountry(a)&&allowedCountry(b)&&routePath(a,b));
+  const png=countryIndex('PNG'),cyp=countryIndex('CYP');
+  const allPairs=[...HARD_PAIRS,[png,cyp],[cyp,png]];
+  const uniquePairs=[...new Map(allPairs.map(([a,b])=>[a+':'+b,[a,b]])).values()];
+  const longPairs=uniquePairs.filter(([a,b])=>allowedCountry(a)&&allowedCountry(b)&&routePath(a,b)?.length>=8);
+  const validPairs=uniquePairs.filter(([a,b])=>allowedCountry(a)&&allowedCountry(b)&&routePath(a,b));
   let pair;
-  if(iceBorderEnabled&&!challengeCoastal&&!challengeNoTop20&&Math.random()<.25){pair=[russiaIndex,usaIndex];iceMission=true;}
+  if(iceBorderEnabled&&!challengeCoastal&&!challengeNoTop20&&Math.random()<.20){pair=[russiaIndex,usaIndex];iceMission=true;}
+  else if(longPairs.length&&Math.random()<.38){pair=longPairs[Math.floor(Math.random()*longPairs.length)];complexMission=true;}
   else pair=validPairs[Math.floor(Math.random()*validPairs.length)]||[nameToId.get('португалия'),nameToId.get('молдавия')];
   start=pair[0];finish=pair[1];route=[start];
-  const basePath=routePath(start,finish);
+  let basePath=routePath(start,finish);
+  if(challengeAvoidCountry&&!iceMission&&basePath&&basePath.length>2){
+   const internal=basePath.slice(1,-1).filter(i=>i!==start&&i!==finish);
+   if(internal.length){bannedCountry=internal[Math.floor(Math.random()*internal.length)];basePath=routePath(start,finish);}
+  }
   if(!iceMission&&basePath&&basePath.length>=4&&Math.random()<.42)waypoint=basePath[1+Math.floor(Math.random()*(basePath.length-2))];
  }
  errors=0;hints=0;
  $('startName').textContent=byId.get(start).name;
- $('endName').textContent=challengeNeighbors?'Соседи '+byId.get(neighborTarget).name:waypoint>=0?'Через '+byId.get(waypoint).name+' → '+byId.get(finish).name:byId.get(finish).name;
+ $('endName').textContent=challengeNeighbors?'Соседи '+byId.get(neighborTarget).name:(bannedCountry>=0?'Не посещать '+byId.get(bannedCountry).name+' · ':'')+(waypoint>=0?'Через '+byId.get(waypoint).name+' → ':'')+byId.get(finish).name;
  $('status').className='status';
- $('status').textContent=challengeNeighbors?'Посети всех сухопутных соседей указанной страны. В саму целевую страну заходить нельзя.':iceMission?'Специальное задание: пересечь Берингов пролив из России в США.':waypoint>=0?'Маршрут с контрольной точкой: обязательно пройди через '+byId.get(waypoint).name+'. Каждую страну можно посетить только один раз.':'Обычный маршрут. Каждую страну можно посетить только один раз.';
+ $('status').textContent=challengeNeighbors?'Посети всех сухопутных соседей указанной страны. В саму целевую страну заходить нельзя.':iceMission?'Специальное задание: пересечь Берингов пролив из России в США.':(complexMission?'Сложный маршрут: путь проходит через несколько регионов и узких сухопутных коридоров. ':'')+(bannedCountry>=0?'Запрещено посещать '+byId.get(bannedCountry).name+'. ':'')+(waypoint>=0?'Обязательно пройди через '+byId.get(waypoint).name+'. ':'')+'Каждую страну можно посетить только один раз.';
  $('winbanner').textContent=iceMission?'🏆 БЕРИНГОВ ПРОЛИВ ПРЕОДОЛЁН!':'🏆 ЧЕЛЛЕНДЖ ВЫПОЛНЕН!';
  $('winbanner').classList.remove('show');update();
 }
@@ -320,8 +330,8 @@ function update(){
 }
 $('newGame').addEventListener('click',newGame);
 $('iceBorder').addEventListener('change',e=>{setIceBorder(e.target.checked);if(e.target.checked)showToast('Теперь возможны специальные задания Россия → США через Берингов пролив.');});
-$('extraChallenges').addEventListener('change',e=>{extraChallengesEnabled=e.target.checked;$('challengeOptions').hidden=!e.target.checked;if(!e.target.checked){['challengeCoastal','challengeNeighbors','challengeNoTop20'].forEach(id=>$(id).checked=false);}challengeCoastal=$('challengeCoastal').checked;challengeNeighbors=$('challengeNeighbors').checked;challengeNoTop20=$('challengeNoTop20').checked;newGame();});
-['challengeCoastal','challengeNeighbors','challengeNoTop20'].forEach(id=>$(id).addEventListener('change',()=>{challengeCoastal=$('challengeCoastal').checked;challengeNeighbors=$('challengeNeighbors').checked;challengeNoTop20=$('challengeNoTop20').checked;newGame();}));
+$('extraChallenges').addEventListener('change',e=>{extraChallengesEnabled=e.target.checked;$('challengeOptions').hidden=!e.target.checked;if(!e.target.checked){['challengeCoastal','challengeNeighbors','challengeNoTop20','challengeAvoidCountry'].forEach(id=>$(id).checked=false);}challengeCoastal=$('challengeCoastal').checked;challengeNeighbors=$('challengeNeighbors').checked;challengeNoTop20=$('challengeNoTop20').checked;challengeAvoidCountry=$('challengeAvoidCountry').checked;newGame();});
+['challengeCoastal','challengeNeighbors','challengeNoTop20','challengeAvoidCountry'].forEach(id=>$(id).addEventListener('change',()=>{challengeCoastal=$('challengeCoastal').checked;challengeNeighbors=$('challengeNeighbors').checked;challengeNoTop20=$('challengeNoTop20').checked;challengeAvoidCountry=$('challengeAvoidCountry').checked;newGame();}));
 $('undo').addEventListener('click',()=>{if(route.length>1){const x=route.pop();setStatus('Последний переход отменён: '+byId.get(x).name+'.');$('winbanner').classList.remove('show');update();}});
 $('hint').addEventListener('click',()=>{const goals=challengeNeighbors?targetNeighbors.filter(i=>!route.includes(i)):[finish];const p=goals.map(g=>shortestPath(route[route.length-1],g)).filter(Boolean).sort((a,b)=>a.length-b.length)[0];if(!p||p.length<2)return;hints++;const next=p[1];setStatus('Подсказка: один из кратчайших следующих шагов — '+byId.get(next).name+'.','good');showToast('Следующий шаг: '+byId.get(next).name);});
 paths.forEach(p=>p.addEventListener('click',()=>visit(Number(p.dataset.i))));
