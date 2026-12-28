@@ -290,7 +290,9 @@ function newGame(){
   let basePath=routePath(start,finish);
   if(challengeAvoidCountry&&!iceMission&&basePath&&basePath.length>2){
    const internal=basePath.slice(1,-1).filter(i=>i!==start&&i!==finish);
-   if(internal.length){bannedCountry=internal[Math.floor(Math.random()*internal.length)];basePath=routePath(start,finish);}
+   const viable=internal.filter(candidate=>{bannedCountry=candidate;return !!routePath(start,finish);});
+   bannedCountry=viable.length?viable[Math.floor(Math.random()*viable.length)]:-1;
+   basePath=routePath(start,finish);
   }
   if(!iceMission&&basePath&&basePath.length>=4&&Math.random()<.42)waypoint=basePath[1+Math.floor(Math.random()*(basePath.length-2))];
  }
