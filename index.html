@@ -417,7 +417,6 @@ function submitGuess(){
  const i=countryNameLookup.get(normalizeCountryName(raw));
  if(i===undefined){setStatus('Такое название не распознано. Попробуй другое распространённое название.','bad');return;}
  if(route.includes(i)){setStatus('Эта страна уже посещена. Повторный вход запрещён.','bad');return;}
- if(difficultyMode===4&&!visibleCountrySet().has(i)){setStatus('Эта страна ещё не открыта. В трудном режиме можно выбирать только видимые страны.','bad');return;}
  if(!byId.get(route[route.length-1]).neighbors.includes(i)){setStatus('Неверный переход: '+byId.get(i).name+' не граничит с '+byId.get(route[route.length-1]).name+'.','bad');return;}
  $('guessInput').value='';visit(i,true);
 }
