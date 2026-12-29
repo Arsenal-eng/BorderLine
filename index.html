@@ -376,7 +376,7 @@ const countryNameLookup=new Map();
 COUNTRIES.forEach((c,i)=>{countryNameLookup.set(normalizeCountryName(c.name),i);countryNameLookup.set(normalizeCountryName(c.id),i);});
 for(const [code,names] of Object.entries(NAME_ALIASES)){const i=countryIndex(code);if(i>=0)for(const n of names)countryNameLookup.set(normalizeCountryName(n),i);}
 
-const countryIndex=code=>COUNTRIES.findIndex(c=>c.id===code);
+function countryIndex(code){return COUNTRIES.findIndex(c=>c.id===code);}
 const russiaIndex=countryIndex('RUS'), usaIndex=countryIndex('USA');
 let iceBorderEnabled=false;
 function addSpecialEdge(codeA,codeB){const a=countryIndex(codeA),b=countryIndex(codeB);if(a<0||b<0)return;for(const [x,y] of [[a,b],[b,a]])if(!COUNTRIES[x].neighbors.includes(y))COUNTRIES[x].neighbors.push(y);}
